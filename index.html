@@ -1,0 +1,705 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>For Simin ♡</title>
+
+    <style>
+
+        /* =====================================
+           FOR SIMIN — PERSONAL DIGITAL GIFT
+        ===================================== */
+
+        :root {
+            --background: #030711;
+            --navy: #0b1c38;
+            --blue: #427cbb;
+            --light: #b9d5f5;
+            --muted: #829dbd;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100dvh;
+            background: var(--background);
+            color: var(--light);
+            font-family: Georgia, serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            padding: 30px 20px;
+        }
+
+
+        /* =====================================
+           MIDNIGHT BLUE BACKGROUND
+        ===================================== */
+
+        .background {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+
+            background:
+                radial-gradient(
+                    ellipse at 15% 25%,
+                    rgba(21, 55, 105, 0.40),
+                    transparent 60%
+                ),
+                radial-gradient(
+                    ellipse at 85% 80%,
+                    rgba(14, 38, 80, 0.35),
+                    transparent 55%
+                );
+        }
+
+        #dust {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+
+        /* =====================================
+           OPENING SCREEN
+        ===================================== */
+
+        .home {
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+            text-align: center;
+            animation: appear 1.5s ease both;
+        }
+
+        h1 {
+            font-size: clamp(45px, 8vw, 90px);
+            font-weight: normal;
+            font-style: italic;
+            letter-spacing: -2px;
+
+            text-shadow:
+                0 0 35px rgba(66, 124, 187, 0.65);
+        }
+
+        .ornament {
+            color: #6198cf;
+            letter-spacing: 8px;
+            font-size: 18px;
+            margin: 25px 0 45px;
+        }
+
+
+        /* =====================================
+           ARTWORK CARDS
+        ===================================== */
+
+        .collection {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px;
+        }
+
+        .card {
+            position: relative;
+            display: block;
+            background: #080f20;
+            border: 1px solid #233b59;
+            border-radius: 8px;
+            overflow: hidden;
+            text-decoration: none;
+            color: var(--light);
+            cursor: pointer;
+            transition: all 0.5s ease;
+        }
+
+        .card:hover,
+        .card:focus-visible {
+
+            transform: translateY(-7px);
+
+            border-color: #6198cf;
+
+            box-shadow:
+                0 0 35px rgba(66, 124, 187, 0.35),
+                0 0 65px rgba(21, 55, 105, 0.25);
+        }
+
+        .image-container {
+            position: relative;
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+
+            filter:
+                brightness(0.85)
+                saturate(0.9);
+
+            transition: all 0.8s ease;
+        }
+
+        .card:hover img {
+
+            transform: scale(1.05);
+
+            filter:
+                brightness(1)
+                saturate(1);
+        }
+
+        .kanye-image {
+            object-position: center 59%;
+        }
+
+        .vilnius-image {
+            object-position: center center;
+        }
+
+        .image-container::after {
+
+            content: "";
+            position: absolute;
+            inset: 0;
+
+            background: linear-gradient(
+                transparent 55%,
+                rgba(3, 7, 17, 0.65)
+            );
+        }
+
+        .card-content {
+            padding: 28px 15px;
+        }
+
+        .card h2 {
+            font-size: 30px;
+            font-style: italic;
+            font-weight: normal;
+            margin-bottom: 0;
+        }
+
+        .enter {
+            display: inline-block;
+            margin-top: 16px;
+            font-size: 12px;
+            font-style: italic;
+            letter-spacing: 2px;
+            color: #a2c4e8;
+        }
+
+
+        /* =====================================
+           FULLSCREEN ARTWORK VIEWER
+        ===================================== */
+
+        .viewer {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: #000000;
+            display: none;
+            flex-direction: column;
+        }
+
+        .viewer.active {
+            display: flex;
+        }
+
+        .viewer-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 20px;
+            background: #030711;
+            border-bottom: 1px solid #233b59;
+        }
+
+        .back {
+            background: transparent;
+            color: var(--light);
+            border: 1px solid #365b87;
+            border-radius: 4px;
+            padding: 9px 15px;
+            font-family: Georgia, serif;
+            font-size: 13px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .back:hover {
+            background: var(--navy);
+        }
+
+        .viewer-title {
+            font-size: 12px;
+            font-style: italic;
+            color: var(--muted);
+        }
+
+        iframe {
+            width: 100%;
+            flex: 1;
+            min-height: 0;
+            border: none;
+            background: black;
+        }
+
+
+        /* =====================================
+           ENTRANCE ANIMATION
+        ===================================== */
+
+        @keyframes appear {
+
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+
+        /* =====================================
+           MOBILE VERSION
+        ===================================== */
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 35px 18px;
+            }
+
+            .collection {
+                grid-template-columns: 1fr;
+                gap: 22px;
+            }
+
+            .ornament {
+                margin: 20px 0 30px;
+            }
+
+            .card-content {
+                padding: 22px 15px;
+            }
+
+            .card h2 {
+                font-size: 26px;
+            }
+
+            .enter {
+                margin-top: 14px;
+            }
+
+        }
+
+
+        /* REDUCED MOTION SUPPORT */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+    <!-- ATMOSPHERIC BACKGROUND -->
+
+    <div class="background"></div>
+
+    <canvas id="dust"></canvas>
+
+
+    <!-- =====================================
+         MAIN OPENING SCREEN
+    ====================================== -->
+
+    <main class="home" id="home">
+
+        <h1>for simin.</h1>
+
+        <div class="ornament">
+            ─── ♡ ───
+        </div>
+
+        <div class="collection">
+
+
+            <!-- KANYE WEST -->
+
+            <a class="card"
+               href="kanye/index.html"
+               data-title="Kanye West">
+
+                <div class="image-container">
+
+                    <img class="kanye-image"
+                         src="kanye/kanye.jpg"
+                         alt="Kanye West concert">
+
+                </div>
+
+                <div class="card-content">
+
+                    <h2>Kanye West</h2>
+
+                    <span class="enter">
+                        enter ↗
+                    </span>
+
+                </div>
+
+            </a>
+
+
+            <!-- VILNIUS -->
+
+            <a class="card"
+               href="vilnius/index.html"
+               data-title="Vilnius">
+
+                <div class="image-container">
+
+                    <img class="vilnius-image"
+                         src="vilnius/vilnius.jpg"
+                         alt="Vilnius old town">
+
+                </div>
+
+                <div class="card-content">
+
+                    <h2>Vilnius</h2>
+
+                    <span class="enter">
+                        enter ↗
+                    </span>
+
+                </div>
+
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <!-- =====================================
+         ARTWORK VIEWER
+    ====================================== -->
+
+    <section class="viewer"
+             id="viewer"
+             aria-label="Artwork viewer">
+
+        <div class="viewer-bar">
+
+            <button class="back" id="back">
+                ← back
+            </button>
+
+            <span class="viewer-title"
+                  id="viewerTitle">
+            </span>
+
+        </div>
+
+        <iframe id="artworkFrame"
+                title="Animated artwork"
+                src="about:blank">
+        </iframe>
+
+    </section>
+
+
+    <script>
+
+        // =====================================
+        // ARTWORK NAVIGATION
+        // =====================================
+
+        const viewer =
+            document.getElementById("viewer");
+
+        const frame =
+            document.getElementById("artworkFrame");
+
+        const viewerTitle =
+            document.getElementById("viewerTitle");
+
+        const home =
+            document.getElementById("home");
+
+        const back =
+            document.getElementById("back");
+
+        let activeCard = null;
+
+
+        document.querySelectorAll(".card")
+            .forEach(card => {
+
+                card.addEventListener("click", event => {
+
+                    if (
+                        event.metaKey ||
+                        event.ctrlKey ||
+                        event.shiftKey ||
+                        event.altKey
+                    ) return;
+
+                    event.preventDefault();
+
+                    activeCard = card;
+
+                    frame.src =
+                        card.getAttribute("href");
+
+                    viewerTitle.textContent =
+                        card.dataset.title;
+
+                    viewer.classList.add("active");
+
+                    home.inert = true;
+
+                    document.body.style.overflow =
+                        "hidden";
+
+                    back.focus();
+
+                });
+
+            });
+
+
+        function closeArtwork() {
+
+            if (!viewer.classList.contains("active")) {
+                return;
+            }
+
+            viewer.classList.remove("active");
+
+            frame.src = "about:blank";
+
+            home.inert = false;
+
+            document.body.style.overflow = "";
+
+            if (activeCard) {
+                activeCard.focus();
+            }
+
+        }
+
+
+        back.addEventListener(
+            "click",
+            closeArtwork
+        );
+
+
+        document.addEventListener(
+            "keydown",
+            event => {
+
+                if (event.key === "Escape") {
+                    closeArtwork();
+                }
+
+            }
+        );
+
+
+        // =====================================
+        // FLOATING BLUE CELESTIAL PARTICLES
+        // =====================================
+
+        const canvas =
+            document.getElementById("dust");
+
+        const ctx =
+            canvas.getContext("2d");
+
+        let W;
+        let H;
+
+        const particles = [];
+
+        const colours = [
+
+            "#234a78",
+
+            "#427cbb",
+
+            "#6198cf",
+
+            "#91b9e4",
+
+            "#d0e5ff"
+
+        ];
+
+
+        function random(min, max) {
+
+            return min +
+                Math.random() * (max - min);
+
+        }
+
+
+        function resize() {
+
+            W = canvas.width = window.innerWidth;
+
+            H = canvas.height = window.innerHeight;
+
+        }
+
+
+        window.addEventListener("resize", resize);
+
+        resize();
+
+
+        for (let i = 0; i < 65; i++) {
+
+            particles.push({
+
+                x: random(0, W),
+
+                y: random(0, H),
+
+                size: random(0.5, 1.8),
+
+                speed: random(0.1, 0.4),
+
+                phase: random(0, Math.PI * 2),
+
+                colour: colours[
+                    Math.floor(
+                        Math.random() * colours.length
+                    )
+                ]
+
+            });
+
+        }
+
+
+        // =====================================
+        // PARTICLE ANIMATION
+        // =====================================
+
+        function animate(time) {
+
+            ctx.clearRect(0, 0, W, H);
+
+            if (!viewer.classList.contains("active")) {
+
+                for (const p of particles) {
+
+                    p.y -= p.speed;
+
+                    p.x += Math.sin(
+                        time * 0.001 + p.phase
+                    ) * 0.15;
+
+
+                    if (p.y < -5) {
+
+                        p.y = H + 5;
+
+                        p.x = random(0, W);
+
+                    }
+
+
+                    ctx.globalAlpha =
+                        0.25 +
+                        Math.sin(
+                            time * 0.001 + p.phase
+                        ) ** 2 * 0.5;
+
+
+                    ctx.fillStyle = p.colour;
+
+                    ctx.shadowColor = p.colour;
+
+                    ctx.shadowBlur = 8;
+
+
+                    ctx.beginPath();
+
+                    ctx.arc(
+                        p.x,
+                        p.y,
+                        p.size,
+                        0,
+                        Math.PI * 2
+                    );
+
+                    ctx.fill();
+
+                }
+
+
+                ctx.globalAlpha = 1;
+
+                ctx.shadowBlur = 0;
+
+            }
+
+
+            requestAnimationFrame(animate);
+
+        }
+
+
+        if (!window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches) {
+
+            requestAnimationFrame(animate);
+
+        }
+
+    </script>
+
+</body>
+
+</html>

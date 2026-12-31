@@ -1,0 +1,147 @@
+
+/* =========================================
+   VILNIUS — FOR SIMIN
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    background: #000000;
+}
+
+body {
+    min-height: 100dvh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 16px;
+
+    overflow-x: hidden;
+}
+
+
+/* ARTWORK */
+
+.artwork {
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.scene {
+    position: relative;
+
+    width: min(94vw, 1200px);
+
+    aspect-ratio: 736 / 490;
+
+    background: #000000;
+
+    overflow: hidden;
+
+    cursor: pointer;
+
+    touch-action: manipulation;
+}
+
+
+/* CANVAS LAYERS */
+
+canvas {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: block;
+}
+
+#landscape {
+    z-index: 1;
+}
+
+#illumination {
+    z-index: 2;
+
+    pointer-events: none;
+}
+
+#fireworks {
+    z-index: 3;
+
+    pointer-events: none;
+}
+
+
+/* CINEMATIC EDGES */
+
+.vignette {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 4;
+
+    pointer-events: none;
+
+    background: radial-gradient(
+        ellipse at center,
+        transparent 55%,
+        rgba(0, 0, 0, 0.12) 80%,
+        rgba(0, 0, 0, 0.40) 100%
+    );
+}
+
+
+/* LOADING MESSAGE */
+
+#loading {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    z-index: 5;
+
+    width: 90%;
+
+    color: #83b9ef;
+
+    font-family: monospace;
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+
+    text-align: center;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 6px;
+    }
+
+    .scene {
+        width: 98vw;
+    }
+
+}
